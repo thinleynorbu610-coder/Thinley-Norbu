@@ -27,7 +27,8 @@ interface ApiRepo {
   archived: boolean;
 }
 
-const CACHE_KEY = (u: string) => `gh-repos:v1:${u.toLowerCase()}`;
+// v2: descriptions/hidden repos from src/data/github.ts are applied before caching
+const CACHE_KEY = (u: string) => `gh-repos:v2:${u.toLowerCase()}`;
 
 interface CacheEntry {
   at: number;
@@ -78,11 +79,11 @@ async function fetchRepos(user: string, signal: AbortSignal): Promise<Repo[]> {
 
   const data = (await res.json()) as ApiRepo[];
   return data
-    .filter((r) => (github.includeForks || !r.fork) && !r.archived)
+    .filter((r) => (github.includeForks || !r.fork) && !r.archived && !github.hideRepos.includes(r.name))
     .slice(0, github.maxRepos)
     .map((r) => ({
       name: r.name,
-      description: r.description,
+      description: github.descriptions[r.name] ?? r.description,
       language: r.language,
       url: r.html_url,
       stars: r.stargazers_count,

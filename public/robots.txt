@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thinley-norbu.onrender.com/sitemap.xml
