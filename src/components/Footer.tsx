@@ -7,6 +7,18 @@ import { isPlaceholder, mailto } from '@/utils/links';
 import { scrollToSection } from '@/utils/scroll';
 import { FacebookIcon, GithubIcon, LinkedinIcon, WhatsappIcon } from './icons';
 
+function NameLetters({ text }: { text: string }) {
+  return (
+    <span className="inline-block whitespace-nowrap">
+      {text.split('').map((ch, i) => (
+        <span key={i} className="footer-letter inline-block">
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function Footer() {
   const socials = [
     { label: 'GitHub', Icon: GithubIcon, href: isPlaceholder(github.username) ? undefined : `https://github.com/${github.username}` },
@@ -19,9 +31,14 @@ export default function Footer() {
   return (
     <footer className="section-pad overflow-hidden bg-ink pb-8 text-paper">
       <div className="container-wide border-t border-white/12 pt-10">
-        <p aria-hidden="true" className="display select-none text-[clamp(4.5rem,19vw,19rem)] leading-[0.84] text-paper/[0.07] sm:whitespace-nowrap sm:text-[clamp(4rem,14.6vw,17rem)]">
-          {profile.firstName}
-          <br className="sm:hidden" /> {profile.lastName}
+        {/* Hover (or touch) the name: the whole word turns orange, the letter under the cursor glows brighter
+            and lifts, and everything fades back slowly when the cursor leaves. */}
+        <p
+          aria-hidden="true"
+          className="footer-name display group/name cursor-default select-none text-[clamp(4.5rem,19vw,19rem)] leading-[0.84] text-paper/[0.07] sm:whitespace-nowrap sm:text-[clamp(4rem,14.6vw,17rem)]"
+        >
+          <NameLetters text={profile.firstName} />
+          <br className="sm:hidden" /> <NameLetters text={profile.lastName} />
         </p>
 
         <div className="mt-8 grid gap-10 md:grid-cols-12">

@@ -150,6 +150,31 @@ canvas {
   }
 }
 
+/* footer name: orange on hover/touch; the letter under the cursor glows brighter and lifts.
+   Fast in, slow out, so the colour trails behind the cursor and fades back gently. */
+.footer-letter {
+  transition:
+    color 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    text-shadow 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.footer-name:hover .footer-letter,
+.footer-name:active .footer-letter {
+  color: var(--color-accent);
+  transition-duration: 0.35s;
+}
+.footer-name .footer-letter:hover {
+  color: #f6a468;
+  transform: translateY(-4%);
+  text-shadow: 0 0 40px rgb(232 100 30 / 0.45);
+  transition-duration: 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-name .footer-letter:hover {
+    transform: none;
+  }
+}
+
 /* scroll hint: a slow drift down and fade, eased out (no bounce) */
 .scroll-cue {
   animation: scroll-cue 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
