@@ -6,7 +6,7 @@ import { profile } from '@/data/profile';
 import { cn } from '@/utils/cn';
 import { isPlaceholder, mailto } from '@/utils/links';
 import { LIMITS, validateContact, type ContactErrors, type ContactValues } from '@/utils/validators';
-import { GithubIcon, LinkedinIcon } from './icons';
+import { FacebookIcon, GithubIcon, LinkedinIcon, WhatsappIcon } from './icons';
 import { Reveal, SectionHeading } from './Reveal';
 
 const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT ?? '').trim();
@@ -154,6 +154,8 @@ export default function Contact() {
                 value={isPlaceholder(profile.contact.linkedin) ? '' : 'View profile'}
                 href={isPlaceholder(profile.contact.linkedin) ? undefined : profile.contact.linkedin}
               />
+              <ContactRow Icon={WhatsappIcon} label="WhatsApp" value="+975 17979616" href={`https://wa.me/${profile.contact.whatsapp}`} />
+              <ContactRow Icon={FacebookIcon} label="Facebook" value="driming.norbu" href={profile.contact.facebook} />
             </ul>
           </Reveal>
         </div>

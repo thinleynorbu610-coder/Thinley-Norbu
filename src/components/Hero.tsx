@@ -7,7 +7,7 @@ import { gsap, useGSAP } from '@/lib/gsap';
 import { introStore } from '@/utils/intro';
 import { isPlaceholder, mailto } from '@/utils/links';
 import { scrollToSection } from '@/utils/scroll';
-import { GithubIcon, LinkedinIcon } from './icons';
+import { FacebookIcon, GithubIcon, LinkedinIcon, WhatsappIcon } from './icons';
 
 /** The oversized word behind the portrait. */
 const WORD = 'Full-Stack';
@@ -99,6 +99,8 @@ export default function Hero() {
   const socials = [
     { label: 'GitHub', Icon: GithubIcon, href: isPlaceholder(github.username) ? undefined : `https://github.com/${github.username}` },
     { label: 'LinkedIn', Icon: LinkedinIcon, href: isPlaceholder(profile.contact.linkedin) ? undefined : profile.contact.linkedin },
+    { label: 'WhatsApp', Icon: WhatsappIcon, href: `https://wa.me/${profile.contact.whatsapp}` },
+    { label: 'Facebook', Icon: FacebookIcon, href: profile.contact.facebook },
     { label: 'Email', Icon: Mail, href: email ? mailto(email) : undefined },
   ];
 

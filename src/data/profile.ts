@@ -49,6 +49,9 @@ export const profile = {
   contact: {
     email: 'nthinley817@gmail.com',
     linkedin: 'https://www.linkedin.com/in/thinley-norbu-610372431',
+    facebook: 'https://www.facebook.com/driming.norbu',
+    /** WhatsApp number in international format, digits only (+975 = Bhutan). */
+    whatsapp: '97517979616',
   },
 
   /** Studio I founded and teams I build with (About section + hero). Leave `url` empty when there is no link. */
