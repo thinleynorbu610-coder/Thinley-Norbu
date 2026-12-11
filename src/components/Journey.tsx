@@ -11,7 +11,7 @@ function TimelineDot() {
   const ref = useRef<HTMLSpanElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 95%', 'start 55%'] });
   const scale = useTransform(scrollYProgress, [0, 1], [0.5, 1]);
-  const backgroundColor = useTransform(scrollYProgress, [0.5, 1], ['#0e0e10', '#e8641e']);
+  const accentOpacity = useTransform(scrollYProgress, [0.5, 1], [0, 1]);
   return (
     <motion.span
       ref={ref}
@@ -19,7 +19,9 @@ function TimelineDot() {
       className="absolute left-0 top-1.5 z-10 grid h-[1.45rem] w-[1.45rem] place-items-center rounded-full bg-paper ring-1 ring-ink/25 md:left-1/2 md:-ml-[0.725rem]"
       style={{ scale }}
     >
-      <motion.span className="block h-2.5 w-2.5 rounded-full" style={{ backgroundColor }} />
+      <motion.span className="relative block h-2.5 w-2.5 rounded-full bg-ink">
+        <motion.span className="absolute inset-0 rounded-full bg-accent" style={{ opacity: accentOpacity }} />
+      </motion.span>
     </motion.span>
   );
 }
@@ -52,7 +54,18 @@ export default function Journey() {
 
   return (
     <section id="journey" aria-labelledby="journey-title" className="section-pad overflow-x-clip bg-paper py-[clamp(5rem,12vw,11rem)]">
-      <div className="container-wide">
+      <div className="container-wide relative">
+        {/* chain illustration beside the heading (desktop): every link a step that led here */}
+        <img
+          src="/images/journey-chain.webp"
+          alt=""
+          aria-hidden="true"
+          width={585}
+          height={543}
+          loading="lazy"
+          draggable={false}
+          className="journey-chain pointer-events-none absolute -top-[clamp(1rem,3vw,3rem)] right-0 hidden w-[min(40vw,34rem)] select-none lg:block"
+        />
         <SectionHeading
           id="journey-title"
           index="05"

@@ -29,13 +29,13 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="section-pad overflow-hidden bg-ink pb-8 text-paper">
-      <div className="container-wide border-t border-white/12 pt-10">
+    <footer className="section-pad overflow-hidden bg-paper pb-8 text-ink transition-colors duration-300">
+      <div className="container-wide border-t border-line pt-10">
         {/* Hover (or touch) the name: the whole word turns orange, the letter under the cursor glows brighter
             and lifts, and everything fades back slowly when the cursor leaves. */}
         <p
           aria-hidden="true"
-          className="footer-name display group/name cursor-default select-none text-[clamp(4.5rem,19vw,19rem)] leading-[0.84] text-paper/[0.07] sm:whitespace-nowrap sm:text-[clamp(4rem,14.6vw,17rem)]"
+          className="footer-name display group/name cursor-default select-none text-[clamp(4.5rem,19vw,19rem)] leading-[0.84] text-ink/[0.07] sm:whitespace-nowrap sm:text-[clamp(4rem,14.6vw,17rem)]"
         >
           <NameLetters text={profile.firstName} />
           <br className="sm:hidden" /> <NameLetters text={profile.lastName} />
@@ -44,14 +44,14 @@ export default function Footer() {
         <div className="mt-8 grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="text-xl font-semibold tracking-[-0.01em]">{profile.name}</p>
-            <p className="mt-1 text-paper/60">{profile.role}</p>
-            <p className="mt-1 text-paper/60">
+            <p className="mt-1 text-ink-2">{profile.role}</p>
+            <p className="mt-1 text-ink-2">
               {profile.college.name} ({profile.college.short}), {profile.college.country}
             </p>
           </div>
 
           <nav aria-label="Footer" className="md:col-span-4">
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-paper/70">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-ink/70">
               {navItems.map((n) => (
                 <li key={n.id}>
                   <a
@@ -77,7 +77,7 @@ export default function Footer() {
                   href={href}
                   aria-label={label}
                   {...(/^https?:/i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-white/20 transition-colors hover:bg-accent hover:ring-accent"
+                  className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-ink/20 transition-colors hover:bg-accent hover:ring-accent"
                 >
                   <Icon size={19} />
                 </a>
@@ -87,7 +87,7 @@ export default function Footer() {
                   role="img"
                   aria-label={`${label} (not set yet)`}
                   title={`${label}: not set yet`}
-                  className={cn('grid h-11 w-11 cursor-not-allowed place-items-center rounded-full text-paper/30 ring-1 ring-white/10')}
+                  className={cn('grid h-11 w-11 cursor-not-allowed place-items-center rounded-full text-mute ring-1 ring-ink/10')}
                 >
                   <Icon size={19} />
                 </span>
@@ -96,8 +96,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col-reverse items-start justify-between gap-6 border-t border-white/12 pt-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/45">
+        <div className="mt-12 flex flex-col-reverse items-start justify-between gap-6 border-t border-line pt-6 sm:flex-row sm:items-center">
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-mute">
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>
           <button

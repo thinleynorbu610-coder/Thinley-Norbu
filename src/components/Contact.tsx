@@ -121,14 +121,14 @@ export default function Contact() {
   const fieldId = (k: string) => `${uid}-${k}`;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section-pad bg-ink pb-[clamp(4rem,8vw,7rem)] pt-[clamp(5rem,12vw,11rem)] text-paper">
+    <section id="contact" aria-labelledby="contact-title" className="section-pad bg-paper pb-[clamp(4rem,8vw,7rem)] pt-[clamp(5rem,12vw,11rem)] text-ink transition-colors duration-300">
       <div className="container-wide grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
           <SectionHeading
             id="contact-title"
             index="06"
             eyebrow="Contact"
-            tone="dark"
+            tone="light"
             title={
               <>
                 Let’s build
@@ -140,7 +140,7 @@ export default function Contact() {
           />
 
           <Reveal delay={0.1} x={-120} y={20} className="mt-12 max-w-md">
-            <ul className="border-t border-white/12">
+            <ul className="border-t border-line">
               <ContactRow Icon={Mail} label="Email" value={profile.contact.email} href={EMAIL_OK ? mailto(profile.contact.email) : undefined} />
               <ContactRow
                 Icon={GithubIcon}
@@ -165,7 +165,7 @@ export default function Contact() {
             ref={formRef}
             onSubmit={onSubmit}
             noValidate
-            className="rounded-[2rem] bg-paper p-6 text-ink shadow-[0_40px_90px_-40px_rgba(0,0,0,0.8)] sm:p-9"
+            className="rounded-[2rem] bg-paper-2 p-6 text-ink shadow-[0_40px_90px_-40px_rgba(0,0,0,0.22)] ring-1 ring-ink/10 sm:p-9"
             aria-describedby={`${uid}-status`}
           >
             <h3 className="display text-4xl">Send a message</h3>
@@ -279,7 +279,7 @@ export default function Contact() {
 
 const inputCls = (invalid: boolean) =>
   cn(
-    'w-full rounded-2xl border bg-white px-4 py-3.5 text-[1rem] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink/35 disabled:opacity-60',
+    'w-full rounded-2xl border bg-paper-2 px-4 py-3.5 text-[1rem] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink/35 disabled:opacity-60',
     invalid ? 'border-red-600/70 focus:border-red-600 focus:shadow-[0_0_0_4px_rgba(220,38,38,0.12)]' : 'border-ink/15 focus:border-ink focus:shadow-[0_0_0_4px_rgba(232,100,30,0.2)]',
   );
 
@@ -325,17 +325,17 @@ function Status({ tone, Icon, children }: { tone: 'ok' | 'error' | 'warn'; Icon:
 function ContactRow({ Icon, label, value, href }: { Icon: React.ComponentType<{ size?: number }>; label: string; value: string; href?: string }) {
   const inner = (
     <>
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/8 ring-1 ring-white/15 transition-colors group-hover/row:bg-accent group-hover/row:ring-accent">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink/5 ring-1 ring-ink/15 transition-colors group-hover/row:bg-accent group-hover/row:ring-accent">
         <Icon size={19} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="eyebrow block text-paper/50">{label}</span>
-        <span className={cn('mt-0.5 block truncate text-lg', href ? 'text-paper' : 'text-paper/45')}>{href ? value : 'Not set yet'}</span>
+        <span className="eyebrow block">{label}</span>
+        <span className={cn('mt-0.5 block truncate text-lg', href ? 'text-ink' : 'text-mute')}>{href ? value : 'Not set yet'}</span>
       </span>
-      {href && <ArrowUpRight size={20} className="shrink-0 text-paper/50 transition-transform group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5 group-hover/row:text-accent" aria-hidden="true" />}
+      {href && <ArrowUpRight size={20} className="shrink-0 text-mute transition-transform group-hover/row:-translate-y-0.5 group-hover/row:translate-x-0.5 group-hover/row:text-accent" aria-hidden="true" />}
     </>
   );
-  const cls = 'group/row flex items-center gap-4 border-b border-white/12 py-4';
+  const cls = 'group/row flex items-center gap-4 border-b border-line py-4';
   return (
     <li>
       {href ? (

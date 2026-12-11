@@ -19,7 +19,16 @@
     <meta property="og:title" content="Thinley Norbu — Full-Stack Developer" />
     <meta property="og:description" content="Developer portfolio: web development, UI/UX and motion. GCIT, Bhutan." />
     <meta property="og:type" content="website" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {
+        // Use the default light theme when browser storage is unavailable.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

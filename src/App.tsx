@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import About from './components/About';
 import Contact from './components/Contact';
@@ -14,6 +14,8 @@ import { ScrollTrigger } from './lib/gsap';
 import { introStore } from './utils/intro';
 import { scrollToSection } from './utils/scroll';
 
+type Theme = 'light' | 'dark';
+
 /** Thin accent bar at the very top that follows reading progress (both directions). */
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -22,7 +24,18 @@ function ScrollProgress() {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
   const onLeave = useCallback(() => introStore.set({ introStarted: true }), []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0e0e10' : '#f5f3ee');
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // The selected theme still works for this visit when browser storage is unavailable.
+    }
+  }, [theme]);
 
   // Layout above the pinned hero never changes, but fonts/images below do: re-measure the scroll triggers.
   useEffect(() => {
@@ -46,7 +59,7 @@ export default function App() {
       </a>
       <Loader onLeave={onLeave} />
       <ScrollProgress />
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))} />
       <main>
         <Hero />
         <About />

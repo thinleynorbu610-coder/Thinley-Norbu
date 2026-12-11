@@ -20,28 +20,41 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="section-pad bg-paper py-[clamp(5rem,12vw,11rem)]">
       <div className="container-wide">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            id="projects-title"
-            index="03"
-            eyebrow="Projects"
-            title={
-              <>
-                Selected
-                <br />
-                <span className="serif-italic normal-case text-accent">work.</span>
-              </>
-            }
-            intro="Things I have built and shipped. Hover, focus or tap a card to see what it does, what it is built with, and open the code or the live site."
-          />
-          {hasSamples && (
-            <Reveal>
-              <p className="max-w-xs rounded-2xl border border-dashed border-ink/25 px-4 py-3 text-sm leading-snug text-mute">
-                <span className="eyebrow mr-2 text-accent-ink">Heads-up</span>
-                Cards marked <b className="font-semibold text-ink">Sample</b> are placeholders — my real projects will replace them.
-              </p>
-            </Reveal>
-          )}
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.58fr)] lg:items-center">
+          <div>
+            <SectionHeading
+              id="projects-title"
+              index="03"
+              eyebrow="Projects"
+              title={
+                <>
+                  Selected
+                  <br />
+                  <span className="serif-italic normal-case text-accent">work.</span>
+                </>
+              }
+              intro="Things I have built and shipped. Hover, focus or tap a card to see what it does, what it is built with, and open the code or the live site."
+            />
+            {hasSamples && (
+              <Reveal className="mt-8">
+                <p className="max-w-xs rounded-2xl border border-dashed border-ink/25 px-4 py-3 text-sm leading-snug text-mute">
+                  <span className="eyebrow mr-2 text-accent-ink">Heads-up</span>
+                  Cards marked <b className="font-semibold text-ink">Sample</b> are placeholders — my real projects will replace them.
+                </p>
+              </Reveal>
+            )}
+          </div>
+          <Reveal y={28} x={36} className="w-full max-w-[24rem] justify-self-center">
+            <img
+              src="/images/selected-work-art.png"
+              alt="A dark 3D composition of floating cubes beside a black screen."
+              width={768}
+              height={940}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full"
+            />
+          </Reveal>
         </div>
 
         <ul className="mt-16 grid gap-5 lg:grid-cols-12 lg:gap-6">
@@ -85,8 +98,8 @@ function ProjectCard({ project: p, index, aspect }: { project: Project; index: n
         )}
       >
         {broken || !p.image ? (
-          <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,#2b2b30,#0e0e10)] p-8">
-            <p className="display text-center text-[clamp(2.5rem,6vw,5rem)] text-paper/80">{p.title}</p>
+          <div className="project-placeholder absolute inset-0 grid place-items-center p-8">
+            <p className="display text-center text-[clamp(2.5rem,6vw,5rem)] text-ink">{p.title}</p>
           </div>
         ) : (
           <img
@@ -136,7 +149,7 @@ function ProjectCard({ project: p, index, aspect }: { project: Project; index: n
           <p className="max-w-xl text-[0.95rem] leading-relaxed text-paper/85">{p.description}</p>
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
             {p.tech.map((t) => (
-              <li key={t} className="rounded-full bg-white/12 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-paper ring-1 ring-white/15">
+              <li key={t} className="rounded-full bg-paper/12 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-paper ring-1 ring-paper/15">
                 {t}
               </li>
             ))}
@@ -180,7 +193,7 @@ function ProjectLink({
       <span
         aria-disabled="true"
         title="No link yet"
-        className={cn(base, 'cursor-not-allowed bg-white/8 text-paper/45 ring-1 ring-white/15')}
+        className={cn(base, 'cursor-not-allowed bg-paper/8 text-paper/45 ring-1 ring-paper/15')}
       >
         <Icon size={15} />
         {label}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { navItems, sectionAliases } from '@/data/navigation';
 import { profile } from '@/data/profile';
 import { cn } from '@/utils/cn';
@@ -52,7 +52,7 @@ function useActiveSection() {
   return active;
 }
 
-export default function Navbar() {
+export default function Navbar({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onToggleTheme: () => void }) {
   const visible = introStore.use((s) => s.introStarted);
   const active = useActiveSection();
   const [open, setOpen] = useState(false);
@@ -114,7 +114,7 @@ export default function Navbar() {
             aria-label={`${profile.name} — back to top`}
             className="group flex h-10 items-center gap-2.5 rounded-full pl-3 pr-4 md:mr-2"
           >
-            <img src="/images/logo.png" alt="" width={433} height={251} className="h-7 w-auto transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-105" />
+            <img src="/images/logo.png" alt="" width={433} height={251} className="brand-logo h-7 w-auto transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-105" />
             <span aria-hidden="true" className="h-5 w-px bg-ink/15" />
             <span className="script translate-y-[0.06em] text-[1.65rem] leading-none text-ink">Portfolio</span>
           </a>
@@ -150,17 +150,29 @@ export default function Navbar() {
             })}
           </ul>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            className="grid h-10 w-10 place-items-center rounded-full bg-ink text-paper md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink transition-colors hover:bg-ink/10"
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              aria-pressed={theme === 'dark'}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            >
+              {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            </button>
+            <button
+              ref={toggleRef}
+              type="button"
+              className="grid h-10 w-10 place-items-center rounded-full bg-ink text-paper md:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen((o) => !o)}
+            >
+              {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            </button>
+          </div>
         </nav>
       </motion.header>
 

@@ -91,7 +91,7 @@ export default function Loader({ onLeave }: Props) {
           </div>
 
           <div className="flex select-none flex-col items-center gap-4 text-center">
-            <img src="/images/logo.png" alt="" className="h-14 w-auto opacity-90 sm:h-16" />
+            <img src="/images/logo.png" alt="" className="brand-logo h-14 w-auto opacity-90 sm:h-16" />
             <p className="display text-[clamp(3rem,13vw,11rem)] text-ink/10">{profile.name}</p>
           </div>
 

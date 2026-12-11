@@ -8,6 +8,7 @@ import { introStore } from '@/utils/intro';
 import { isPlaceholder, mailto } from '@/utils/links';
 import { scrollToSection } from '@/utils/scroll';
 import { FacebookIcon, GithubIcon, LinkedinIcon, WhatsappIcon } from './icons';
+import PortraitImage from './PortraitImage';
 
 /** The oversized word behind the portrait. */
 const WORD = 'Full-Stack';
@@ -109,7 +110,7 @@ export default function Hero() {
       id="home"
       ref={sectionRef}
       aria-label="Introduction"
-      className="hero-stage relative h-svh min-h-[600px] w-full overflow-hidden bg-[radial-gradient(80%_65%_at_50%_60%,#fbfaf7_0%,#f5f3ee_55%,#ebe8df_100%)]"
+      className="hero-stage relative h-svh min-h-[600px] w-full overflow-hidden"
     >
       {/* act 1: the big word behind the portrait */}
       <BigWord className="text-ink" />
@@ -122,14 +123,14 @@ export default function Hero() {
         {/* portrait: clipped by the circle below, free above it */}
         <div className="hero-cutout">
           <div className="hero-photo-in absolute inset-0">
-            <img
+            <PortraitImage
               src={profile.photo}
               alt={`Portrait of ${profile.name}`}
               width={525}
               height={890}
               fetchPriority="high"
               draggable={false}
-              className="absolute bottom-0 left-[11%] w-[78%] select-none drop-shadow-[0_18px_30px_rgba(14,14,16,0.25)]"
+              className="portrait-photo portrait-photo-hero absolute bottom-0 left-[11%] w-[78%] select-none"
             />
           </div>
         </div>

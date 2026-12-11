@@ -23,6 +23,172 @@
 /* ───────────────────────────── base ───────────────────────────── */
 :root {
   color-scheme: light;
+  --hero-background: radial-gradient(80% 65% at 50% 60%, #fbfaf7 0%, #f5f3ee 55%, #ebe8df 100%);
+  --about-card-background: radial-gradient(90% 70% at 50% 80%, #ffffff 0%, #efece4 62%, #e5e1d7 100%);
+  --project-placeholder-background: linear-gradient(135deg, #ebe8e0, #f5f3ee);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #0e0e10;
+  --color-paper-2: #19191d;
+  --color-ink: #f5f3ee;
+  --color-ink-2: #d3d0ca;
+  --color-mute: #a4a1a7;
+  --color-line: rgb(245 243 238 / 0.14);
+  --color-accent-ink: #ff9a61;
+  --hero-background: radial-gradient(80% 65% at 50% 60%, #202024 0%, #0e0e10 58%, #080809 100%);
+  --about-card-background: radial-gradient(90% 70% at 50% 80%, #28282d 0%, #17171b 62%, #101012 100%);
+  --project-placeholder-background: linear-gradient(135deg, #19191d, #0e0e10);
+}
+
+:root[data-theme='dark'] .brand-logo {
+  filter: brightness(0) invert(1);
+}
+
+.stack-orbit {
+  position: absolute;
+  top: -18rem;
+  right: -18rem;
+  width: min(78vw, 72rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.22;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 3.45rem, color-mix(in srgb, currentColor 20%, transparent) 3.48rem 3.53rem),
+    conic-gradient(from 215deg, transparent 0deg 32deg, color-mix(in srgb, currentColor 34%, transparent) 32deg 33deg, transparent 33deg 74deg, color-mix(in srgb, currentColor 28%, transparent) 74deg 75deg, transparent 75deg 360deg);
+  mask-image: radial-gradient(circle, transparent 0 8%, #000 8.5% 92%, transparent 92.5%);
+}
+
+/* Journey chain image: the original picture was cropped on the right and bottom; fade those edges out */
+.journey-chain {
+  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent 98%), linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to right, #000 70%, transparent 98%), linear-gradient(to bottom, #000 72%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* engineering scene (About): blueprint grid, circuit traces and meshing 3D gears */
+:root {
+  --scene-bg: #f5f3ee;
+  --scene-grid: rgb(110 165 205 / 0.2);
+  --scene-line: #86b9d9;
+  --scene-pulse: #3d9ad6;
+  --scene-ink: #3a4752;
+  --gear-face-1: #ffffff;
+  --gear-face-2: #e3e9ee;
+  --gear-side: #c3ced7;
+  --gear-edge: rgb(58 71 82 / 0.18);
+}
+:root[data-theme='dark'] {
+  --scene-bg: #0e0e10;
+  --scene-grid: rgb(90 150 195 / 0.16);
+  --scene-line: #3f7ba3;
+  --scene-pulse: #66b8ef;
+  --scene-ink: #c5cfd8;
+  --gear-face-1: #f1f4f7;
+  --gear-face-2: #aab6c0;
+  --gear-side: #56626d;
+  --gear-edge: rgb(0 0 0 / 0.35);
+}
+.engineering-scene {
+  /* no card: the drawing fades softly into the page on every side */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.scene-gear-shadow {
+  filter: drop-shadow(0 18px 18px rgb(40 70 95 / 0.22));
+}
+.scene-flow {
+  animation: scene-flow 4.2s linear infinite;
+}
+@keyframes scene-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.scene-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scene-pulse 2.6s ease-in-out infinite;
+}
+@keyframes scene-pulse {
+  50% {
+    transform: scale(1.35);
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-flow,
+  .scene-pulse {
+    animation: none;
+  }
+}
+
+/* gear emblem (Skills): each ring layer spins on its own; speed and direction are set per layer */
+.gear-spin {
+  transform-origin: 50% 50%;
+  animation: gear-spin 40s linear infinite;
+  will-change: transform;
+}
+@keyframes gear-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gear-spin {
+    animation: none !important;
+  }
+}
+
+.project-placeholder {
+  background: var(--project-placeholder-background);
+}
+
+/* Lens over the portrait: the paper-cut artwork shows through a soft circle around the pointer,
+   clipped to the portrait's own silhouette (second mask). --lens-r animates 0 → radius → 0. */
+@property --lens-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.portrait-reveal {
+  z-index: 20;
+  /* art enlarged and shifted so its finger-to-lips profile lines up with the portrait's face */
+  background: #ececec url('/images/reveal-art.webp') 54% 79% / 200% auto no-repeat;
+  -webkit-mask-image: radial-gradient(circle var(--lens-r) at var(--lx) var(--ly), #000 70%, transparent 100%), var(--portrait);
+  mask-image: radial-gradient(circle var(--lens-r) at var(--lx) var(--ly), #000 70%, transparent 100%), var(--portrait);
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  transition: --lens-r 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-reveal {
+    transition: none;
+  }
+}
+
+.portrait-photo {
+  cursor: none;
+}
+
+.portrait-photo-hero {
+  filter: drop-shadow(0 18px 30px rgb(14 14 16 / 0.25));
+}
+
+.portrait-photo-about {
+  filter: drop-shadow(0 24px 40px rgb(14 14 16 / 0.3));
 }
 
 html {
@@ -30,6 +196,7 @@ html {
   scroll-behavior: auto; /* smooth scrolling is handled by GSAP so it cooperates with the pinned hero */
   overflow-x: clip; /* elements sliding in from the side must never widen the mobile viewport */
   -webkit-text-size-adjust: 100%;
+  transition: background-color 250ms ease;
 }
 
 body {
@@ -41,6 +208,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip; /* never allow horizontal overflow */
+  transition: background-color 250ms ease, color 250ms ease;
 }
 
 #root {
@@ -114,6 +282,11 @@ canvas {
 .hero-stage {
   --d: min(84vw, 48svh);
   --cy: 61%; /* vertical centre of the circle */
+  background: var(--hero-background);
+}
+
+.about-portrait-card {
+  background: var(--about-card-background);
 }
 @media (min-width: 768px) {
   .hero-stage {
@@ -133,7 +306,15 @@ canvas {
   top: 40%;
 }
 /* short phones: drop the tagline so the links always fit on screen */
+@media (max-width: 767px) and (max-height: 820px) {
+  .hero-copy {
+    top: min(40%, calc(100% - 33.5rem));
+  }
+}
 @media (max-width: 767px) and (max-height: 740px) {
+  .hero-copy {
+    top: min(40%, calc(100% - 27.5rem));
+  }
   .hero-tagline {
     display: none;
   }
