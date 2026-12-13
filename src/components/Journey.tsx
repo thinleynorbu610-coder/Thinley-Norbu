@@ -1,10 +1,40 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { journey } from '@/data/journey';
-import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
+import { useInView } from '@/hooks/useInView';
+import { useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { cn } from '@/utils/cn';
+import { HEX_UNIT } from '@/utils/hex';
 import { Reveal, SectionHeading } from './Reveal';
+
+// three.js scenes, fetched only on wide screens once they are near
+const Construction = lazy(() => import('./Construction'));
+const HexWall = lazy(() => import('./HexWall'));
+
+/**
+ * The hexagon wall in the empty column opposite a timeline step (two-column layout only). It is created when the
+ * step nears the screen and destroyed again once it is far away, so only a couple of GL scenes ever run at once.
+ */
+function StepHex({ side, seed, unit }: { side: 'left' | 'right'; seed: number; unit: number }) {
+  const [ref, near] = useInView<HTMLDivElement>({ rootMargin: '250px 0px' });
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn(
+        'journey-hex pointer-events-auto absolute -top-8 bottom-4 hidden md:block',
+        side === 'left' ? 'left-[-4vw] right-[calc(50%+3rem)]' : 'left-[calc(50%+3rem)] right-[-4vw]',
+      )}
+    >
+      {near && (
+        <Suspense fallback={null}>
+          <HexWall key={unit} glow="#e8641e" unit={unit} seed={seed} className="hex-wall-cell block h-full w-full" />
+        </Suspense>
+      )}
+    </div>
+  );
+}
 
 /** Timeline marker: grows in and turns orange as it scrolls up to the middle of the screen (and back). */
 function TimelineDot() {
@@ -29,6 +59,11 @@ function TimelineDot() {
 export default function Journey() {
   const listRef = useRef<HTMLOListElement>(null);
   const reduced = usePrefersReducedMotion();
+  const wide = useMediaQuery('(min-width: 1024px)');
+  const twoCol = useMediaQuery('(min-width: 768px)');
+  // same tile size as the band below Journey: finer tiles below desktop width
+  const hexUnit = wide ? HEX_UNIT : HEX_UNIT * 0.55;
+  const [sectionRef, near] = useInView<HTMLElement>({ rootMargin: '600px 0px', once: true });
 
   // The accent line "draws" itself as the timeline scrolls through the viewport.
   useGSAP(
@@ -53,19 +88,14 @@ export default function Journey() {
   );
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="section-pad overflow-x-clip bg-paper py-[clamp(5rem,12vw,11rem)]">
+    <section ref={sectionRef} id="journey" aria-labelledby="journey-title" className="section-pad relative z-[1] overflow-x-clip py-[clamp(5rem,12vw,11rem)] lg:pointer-events-none">
       <div className="container-wide relative">
-        {/* chain illustration beside the heading (desktop): every link a step that led here */}
-        <img
-          src="/images/journey-chain.webp"
-          alt=""
-          aria-hidden="true"
-          width={585}
-          height={543}
-          loading="lazy"
-          draggable={false}
-          className="journey-chain pointer-events-none absolute -top-[clamp(1rem,3vw,3rem)] right-0 hidden w-[min(40vw,34rem)] select-none lg:block"
-        />
+        {/* 3D construction beside the heading (desktop): the pieces that built the path so far */}
+        {wide && near && (
+          <Suspense fallback={null}>
+            <Construction className="journey-construction pointer-events-auto absolute -top-[clamp(2rem,4vw,4rem)] right-0 aspect-[550/835] w-[min(30vw,24rem)]" />
+          </Suspense>
+        )}
         <SectionHeading
           id="journey-title"
           index="05"
@@ -94,6 +124,7 @@ export default function Journey() {
             return (
               <li key={item.title} className={cn('relative pb-14 pl-12 last:pb-0 md:grid md:grid-cols-2 md:gap-24 md:pl-0', 'md:pb-24')}>
                 <TimelineDot />
+                {i > 0 && twoCol && <StepHex side={right ? 'left' : 'right'} seed={i} unit={hexUnit} />}
 
                 <Reveal
                   className={cn('md:col-span-1', right ? 'md:col-start-2' : 'md:col-start-1 md:text-right')}

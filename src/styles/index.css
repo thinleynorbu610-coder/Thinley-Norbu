@@ -61,12 +61,17 @@
   mask-image: radial-gradient(circle, transparent 0 8%, #000 8.5% 92%, transparent 92.5%);
 }
 
-/* Journey chain image: the original picture was cropped on the right and bottom; fade those edges out */
-.journey-chain {
-  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent 98%), linear-gradient(to bottom, #000 72%, transparent);
-  mask-image: linear-gradient(to right, #000 70%, transparent 98%), linear-gradient(to bottom, #000 72%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+/* Journey 3D construction: soft edges so its shadows never end on a hard line */
+.journey-construction {
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000 72%, transparent 100%);
+}
+.journey-construction canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.journey-construction canvas.grabbing {
+  cursor: grabbing;
 }
 
 /* engineering scene (About): blueprint grid, circuit traces and meshing 3D gears */
@@ -448,4 +453,99 @@ canvas {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* "An eye for detail" artwork: a framed print on the page background */
+.eye-stage {
+  perspective: 1100px;
+  margin-inline: auto;
+  width: min(100%, 34rem, 72vh);
+  touch-action: pan-y;
+  border-radius: 2px;
+}
+.eye-stage:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 6px;
+}
+.eye-card {
+  position: relative;
+  aspect-ratio: 652 / 833;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.eye-layer {
+  position: absolute;
+  display: block;
+}
+.eye-frame {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 55%, transparent);
+  pointer-events: none;
+}
+
+/* Hexagon wall: every edge fades into the page so no frame line or corner ever shows */
+.hex-wall {
+  display: block;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* small screens: the strip after the last step is short, so fade its top and bottom over a longer distance */
+@media (max-width: 1023px) {
+  .hex-wall {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 38%, #000 62%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 38%, #000 62%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+}
+
+/* Time section: the live 3D clock can be turned by dragging; vertical swipes still scroll on touch.
+   A circular fade keeps its soft wall shadow from ever meeting the square edge of the canvas. */
+.clock-3d {
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 86%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 86%, transparent 100%);
+}
+.clock-3d canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.clock-3d canvas.grabbing {
+  cursor: grabbing;
+}
+
+/* Journey: a hexagon wall in the empty column opposite each step, its edges melting into the page */
+.journey-hex {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
+}
+.hex-wall-cell {
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Projects: the tumbling-cubes scene can be orbited by dragging; vertical swipes still scroll on touch */
+.tumbling-cubes {
+  -webkit-mask-image: radial-gradient(ellipse 72% 64% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 64% at 50% 50%, #000 70%, transparent 100%);
+}
+.tumbling-cubes canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.tumbling-cubes canvas.grabbing {
+  cursor: grabbing;
 }

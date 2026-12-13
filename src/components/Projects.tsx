@@ -1,10 +1,14 @@
-import { useId, useState } from 'react';
+import { lazy, Suspense, useId, useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { projects, type Project } from '@/data/projects';
+import { useInView } from '@/hooks/useInView';
 import { isPlaceholder } from '@/utils/links';
 import { cn } from '@/utils/cn';
 import { GithubIcon } from './icons';
 import { Reveal, SectionHeading } from './Reveal';
+
+// three.js scene beside the heading, fetched once it is near
+const TumblingCubes = lazy(() => import('./TumblingCubes'));
 
 /** Bento-style spans on large screens; the pattern repeats if more projects are added. */
 const SPANS = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-12'];
@@ -17,6 +21,7 @@ const ASPECTS = [
 
 export default function Projects() {
   const hasSamples = projects.some((p) => p.placeholder);
+  const [artRef, near] = useInView<HTMLDivElement>({ rootMargin: '600px 0px', once: true });
   return (
     <section id="projects" aria-labelledby="projects-title" className="section-pad bg-paper py-[clamp(5rem,12vw,11rem)]">
       <div className="container-wide">
@@ -45,15 +50,13 @@ export default function Projects() {
             )}
           </div>
           <Reveal y={28} x={36} className="w-full max-w-[24rem] justify-self-center">
-            <img
-              src="/images/selected-work-art.png"
-              alt="A dark 3D composition of floating cubes beside a black screen."
-              width={768}
-              height={940}
-              loading="lazy"
-              decoding="async"
-              className="h-auto w-full"
-            />
+            <div ref={artRef} className="tumbling-cubes aspect-[768/940] w-full">
+              {near && (
+                <Suspense fallback={null}>
+                  <TumblingCubes className="h-full w-full" />
+                </Suspense>
+              )}
+            </div>
           </Reveal>
         </div>
 

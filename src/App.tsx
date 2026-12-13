@@ -2,10 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import About from './components/About';
 import Contact from './components/Contact';
+import EyeDetail from './components/EyeDetail';
+import TimeSection from './components/TimeSection';
 import Footer from './components/Footer';
 import GitHub from './components/GitHub';
 import Hero from './components/Hero';
 import Journey from './components/Journey';
+import HexBand from './components/HexBand';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Projects from './components/Projects';
@@ -67,6 +70,9 @@ export default function App() {
         <Projects />
         <GitHub />
         <Journey />
+        <HexBand />
+        <EyeDetail />
+        <TimeSection />
         <Contact />
       </main>
       <Footer />

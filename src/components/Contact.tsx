@@ -126,7 +126,7 @@ export default function Contact() {
         <div className="lg:col-span-6">
           <SectionHeading
             id="contact-title"
-            index="06"
+            index="08"
             eyebrow="Contact"
             tone="light"
             title={
