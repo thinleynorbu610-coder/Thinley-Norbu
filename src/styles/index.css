@@ -7,6 +7,7 @@
   --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --font-script: 'Great Vibes', 'Snell Roundhand', 'Segoe Script', cursive;
+  --font-dzongkha: 'Jomolhari', 'Microsoft Himalaya', 'Noto Serif Tibetan', serif;
 
   --color-paper: #f5f3ee;
   --color-paper-2: #ebe8e0;
@@ -24,6 +25,12 @@
 :root {
   color-scheme: light;
   --hero-background: radial-gradient(80% 65% at 50% 60%, #fbfaf7 0%, #f5f3ee 55%, #ebe8df 100%);
+  /* the hero's glow mirrored, so the National Day screen meets the hero on the same colour */
+  --nd-background: radial-gradient(80% 65% at 50% 40%, #fbfaf7 0%, #f5f3ee 55%, #ebe8df 100%);
+  /* the colour the hero starts on: the National Day screen fades into it */
+  --nd-edge: #ebe8df;
+  /* resolved here, on :root, so it keeps the page theme's value inside the always-dark National Day screen */
+  --nd-page-edge: var(--nd-edge);
   --about-card-background: radial-gradient(90% 70% at 50% 80%, #ffffff 0%, #efece4 62%, #e5e1d7 100%);
   --project-placeholder-background: linear-gradient(135deg, #ebe8e0, #f5f3ee);
 }
@@ -38,6 +45,8 @@
   --color-line: rgb(245 243 238 / 0.14);
   --color-accent-ink: #ff9a61;
   --hero-background: radial-gradient(80% 65% at 50% 60%, #202024 0%, #0e0e10 58%, #080809 100%);
+  --nd-background: radial-gradient(80% 65% at 50% 40%, #202024 0%, #0e0e10 58%, #080809 100%);
+  --nd-edge: #080809;
   --about-card-background: radial-gradient(90% 70% at 50% 80%, #28282d 0%, #17171b 62%, #101012 100%);
   --project-placeholder-background: linear-gradient(135deg, #19191d, #0e0e10);
 }
@@ -72,6 +81,318 @@
 }
 .journey-construction canvas.grabbing {
   cursor: grabbing;
+}
+
+/* Bhutan's flag as the National Day screen's backdrop: it breathes slowly, folds ripple across it, and a veil in the
+   page colour keeps the centre calm; the flag glows through at the edges and fades into the hero at the bottom. */
+.bhutan-flag-bg {
+  animation: flag-breathe 16s ease-in-out infinite;
+}
+:root[data-theme='dark'] .bhutan-flag-bg,
+.nd-dark .bhutan-flag-bg {
+  filter: brightness(0.82) saturate(1.05);
+}
+/* The National Day screen picks its own palette whatever the site theme: dark while it counts down (the flag glows
+   richest against it), light once the celebration is revealed (the Kings blend into white). A band below it fades
+   from the screen's foot to --nd-page-edge, the colour the hero starts on, only when the two differ. */
+.nd-dark {
+  color-scheme: dark;
+  --color-paper: #0e0e10;
+  --color-paper-2: #19191d;
+  --color-ink: #f5f3ee;
+  --color-ink-2: #d3d0ca;
+  --color-mute: #a4a1a7;
+  --color-line: rgb(245 243 238 / 0.14);
+  --color-accent-ink: #ff9a61;
+  --dz-gold: #ffcb4a;
+  --nd-background: radial-gradient(80% 65% at 50% 40%, #202024 0%, #0e0e10 58%, #080809 100%);
+  --nd-edge: #080809;
+}
+.nd-light {
+  color-scheme: light;
+  --color-paper: #f5f3ee;
+  --color-paper-2: #ebe8e0;
+  --color-ink: #0e0e10;
+  --color-ink-2: #2b2b30;
+  --color-mute: #6c6c72;
+  --color-line: rgb(14 14 16 / 0.12);
+  --color-accent-ink: #b84a12;
+  --dz-gold: #b84a12;
+  --nd-background: radial-gradient(80% 65% at 50% 40%, #fbfaf7 0%, #f5f3ee 55%, #ebe8df 100%);
+  --nd-edge: #ebe8df;
+}
+:root .nd-light .bhutan-flag-bg {
+  filter: none;
+}
+/* the band below the screen: zero height unless the screen's foot and the hero's top differ */
+.nd-band {
+  height: 0;
+}
+:root:not([data-theme='dark']) .nd-band-dark,
+:root[data-theme='dark'] .nd-band-light {
+  height: clamp(7rem, 22vh, 12rem);
+}
+:root:not([data-theme='dark']) .nd-band-dark {
+  background: linear-gradient(to bottom, #080809, var(--nd-page-edge));
+}
+:root[data-theme='dark'] .nd-band-light {
+  background: linear-gradient(to bottom, #ebe8df, var(--nd-page-edge));
+}
+.bhutan-flag-folds {
+  background: linear-gradient(100deg, transparent 0%, rgb(0 0 0 / 0.12) 12%, rgb(255 255 255 / 0.14) 22%, transparent 32%, rgb(0 0 0 / 0.09) 52%, rgb(255 255 255 / 0.12) 62%, transparent 74%);
+  background-size: 200% 100%;
+  animation: flag-folds 9s linear infinite;
+}
+.bhutan-flag-veil {
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-paper) 55%, transparent) 0%, transparent 16%, transparent 72%, var(--nd-edge) 100%),
+    radial-gradient(
+      ellipse 52% 60% at 50% 52%,
+      color-mix(in srgb, var(--color-paper) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-paper) 84%, transparent) 50%,
+      color-mix(in srgb, var(--color-paper) 30%, transparent) 100%
+    );
+}
+@keyframes flag-breathe {
+  0%,
+  100% {
+    transform: scale(1.03);
+  }
+  50% {
+    transform: scale(1.08) translateX(-0.6%);
+  }
+}
+@keyframes flag-folds {
+  to {
+    background-position: 200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhutan-flag-bg,
+  .bhutan-flag-folds {
+    animation: none;
+  }
+}
+
+/* the five Kings, cut out from their background: they stand straight on the flag, their feet fading away under the
+   Dzongkha caption, with a soft warm shadow to seat them */
+.royal-portrait {
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 48%, transparent 90%),
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  /* no tiling: a repeated mask would light up the shadow just below the image as a hard line */
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-image:
+    linear-gradient(to bottom, #000 48%, transparent 90%),
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+  filter: drop-shadow(0 18px 34px rgb(120 50 0 / 0.28));
+}
+/* a soft pool of page colour behind text columns, so they read over the flag */
+.nd-wash {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-paper) 72%, transparent), transparent);
+}
+:root {
+  --dz-gold: #b84a12;
+}
+:root[data-theme='dark'] {
+  --dz-gold: #ffcb4a;
+}
+.dz-numeral,
+.dz-title {
+  font-family: var(--font-dzongkha);
+  text-shadow:
+    0 0 4px var(--color-paper),
+    0 0 22px var(--color-paper);
+}
+/* "Pelden Drukpa Gyalo!" in Dzongkha, closing the countdown's build-up */
+.dz-cheer {
+  font-family: var(--font-dzongkha);
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  line-height: 1.55;
+  color: var(--dz-gold);
+  text-shadow:
+    0 0 4px var(--color-paper),
+    0 0 22px var(--color-paper);
+}
+/* "Pelden Drukpa Gyalo!" in Dzongkha, under its English line */
+.dz-motto {
+  font-family: var(--font-dzongkha);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.6;
+  color: var(--dz-gold);
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .dz-motto {
+    text-align: left;
+    padding-left: 3.25rem;
+  }
+}
+.dz-numeral {
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  line-height: 1.05;
+  color: var(--dz-gold);
+}
+.dz-title {
+  font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+.royal-rule {
+  position: relative;
+  display: block;
+  width: 7.5rem;
+  height: 1px;
+  margin: 0.5rem auto 0.35rem;
+  background: linear-gradient(90deg, transparent, var(--dz-gold), transparent);
+}
+.royal-rule::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--dz-gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+/* frameless countdown: hairlines between the units that fade out at both ends */
+.nd-unit + .nd-unit {
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-ink) 22%, transparent), transparent) left / 1px 100% no-repeat;
+}
+
+/* midnight: a warm glow blooms behind the poster, then keeps breathing */
+.nd-glow {
+  background: radial-gradient(ellipse 34% 40% at 50% 48%, rgb(255 140 50 / 0.55), rgb(255 194 26 / 0.18) 55%, transparent 75%);
+  animation:
+    nd-glow-in 1.6s var(--ease-out-expo) both,
+    nd-glow-breathe 4s ease-in-out 1.6s infinite;
+}
+@keyframes nd-glow-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}
+@keyframes nd-glow-breathe {
+  50% {
+    opacity: 0.45;
+    transform: scale(1.06);
+  }
+}
+/* fireworks: a ring of rays that opens, sparkles and fades; each one bursts three times */
+.nd-firework {
+  position: absolute;
+  width: clamp(7rem, 14vw, 12rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--fw) 0 2.5deg, transparent 2.5deg 22.5deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 28%, #000 30% 46%, transparent 50%);
+  mask-image: radial-gradient(circle, transparent 28%, #000 30% 46%, transparent 50%);
+  opacity: 0;
+  animation: nd-firework 1.8s cubic-bezier(0.1, 0.7, 0.3, 1) 3 both;
+}
+@keyframes nd-firework {
+  0% {
+    opacity: 1;
+    transform: scale(0.1) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+/* confetti for the day: each piece falls with its own drift and spin, a few showers, then it rests */
+.nd-confetti {
+  position: absolute;
+  top: -6%;
+  border-radius: 2px;
+  opacity: 0;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08);
+  animation-name: nd-confetti;
+  animation-timing-function: cubic-bezier(0.3, 0.2, 0.6, 1);
+  animation-iteration-count: 3;
+  animation-fill-mode: both;
+}
+@keyframes nd-confetti {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  6% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-confetti {
+    display: none;
+  }
+}
+/* the greeting that replaces the countdown */
+.nd-pop {
+  animation: nd-pop 1s var(--ease-out-expo) both;
+}
+@keyframes nd-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-glow,
+  .nd-pop {
+    animation: none;
+  }
+  .nd-firework {
+    display: none;
+  }
+}
+
+/* the last ten seconds: each number lands with a small pop */
+.nd-tick {
+  animation: nd-tick 0.9s var(--ease-out-expo) both;
+}
+@keyframes nd-tick {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-tick {
+    animation: none;
+  }
 }
 
 /* engineering scene (About): blueprint grid, circuit traces and meshing 3D gears */

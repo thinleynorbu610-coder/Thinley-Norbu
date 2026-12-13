@@ -11,10 +11,13 @@ import Journey from './components/Journey';
 import HexBand from './components/HexBand';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
+import NationalDay from './components/NationalDay';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
+import Welcome from './components/Welcome';
 import { ScrollTrigger } from './lib/gsap';
 import { introStore } from './utils/intro';
+import { isNationalDaySeason } from './utils/nationalDay';
 import { scrollToSection } from './utils/scroll';
 
 type Theme = 'light' | 'dark';
@@ -29,6 +32,8 @@ function ScrollProgress() {
 export default function App() {
   const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
   const onLeave = useCallback(() => introStore.set({ introStarted: true }), []);
+  // until National Day is over the page opens on its countdown, with the hero one scroll below
+  const [showNationalDay] = useState(isNationalDaySeason);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -38,7 +43,9 @@ export default function App() {
     } catch {
       // The selected theme still works for this visit when browser storage is unavailable.
     }
-  }, [theme]);
+    // the band below the National Day screen depends on the theme, and it sits above the pinned hero
+    if (showNationalDay) requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, [theme, showNationalDay]);
 
   // Layout above the pinned hero never changes, but fonts/images below do: re-measure the scroll triggers.
   useEffect(() => {
@@ -64,6 +71,12 @@ export default function App() {
       <ScrollProgress />
       <Navbar theme={theme} onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))} />
       <main>
+        {showNationalDay && (
+          <>
+            <NationalDay />
+            <Welcome />
+          </>
+        )}
         <Hero />
         <About />
         <Skills />

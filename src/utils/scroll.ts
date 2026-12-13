@@ -4,7 +4,11 @@ import { gsap } from '@/lib/gsap';
 export function scrollToSection(id: string, opts: { instant?: boolean } = {}) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = id === 'home' ? null : document.getElementById(id);
-  const targetY = () => (el ? el.getBoundingClientRect().top + window.scrollY : 0);
+  // the pinned hero is measured by its pin spacer, which stays in flow (a seasonal screen may sit above it)
+  const hero = document.getElementById('home');
+  const heroBox = hero?.parentElement?.classList.contains('pin-spacer') ? hero.parentElement : hero;
+  const box = el ?? heroBox;
+  const targetY = () => (box ? box.getBoundingClientRect().top + window.scrollY : 0);
   const y = targetY();
   const distance = Math.abs(window.scrollY - y);
   if (opts.instant || reduced) {

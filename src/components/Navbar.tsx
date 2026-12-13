@@ -52,8 +52,43 @@ function useActiveSection() {
   return active;
 }
 
+/**
+ * Is a seasonal opening screen (National Day) taking up the view? The navbar stays out of the way until the reader
+ * has scrolled most of it away; `present` says whether such a screen exists at all.
+ */
+function useOverLanding() {
+  const [state, setState] = useState({ over: false, present: false });
+  useEffect(() => {
+    let raf = 0;
+    const compute = () => {
+      raf = 0;
+      // the National Day screen and the welcome after it (pinned while it writes itself in)
+      const el = document.getElementById('national-day');
+      const welcome = document.getElementById('welcome');
+      const over = [el, welcome].some((s) => !!s && s.getBoundingClientRect().bottom > window.innerHeight * 0.45);
+      setState((s) => (s.over === over && s.present === !!el ? s : { over, present: !!el }));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(compute);
+    };
+    compute();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  return state;
+}
+
 export default function Navbar({ theme, onToggleTheme }: { theme: 'light' | 'dark'; onToggleTheme: () => void }) {
-  const visible = introStore.use((s) => s.introStarted);
+  const introStarted = introStore.use((s) => s.introStarted);
+  const landing = useOverLanding();
+  const visible = introStarted && !landing.over;
+  // the first appearance follows the loader with a pause; after an opening screen it should answer the scroll at once
+  const delay = visible && !landing.present ? 0.9 : 0;
   const active = useActiveSection();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -96,7 +131,7 @@ export default function Navbar({ theme, onToggleTheme }: { theme: 'light' | 'dar
         className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-5"
         initial={false}
         animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: -28 }}
-        transition={{ duration: 1.1, delay: visible ? 0.9 : 0, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: landing.present ? 0.6 : 1.1, delay, ease: [0.16, 1, 0.3, 1] }}
         aria-hidden={!visible}
         // inert while hidden so the invisible links are not reachable by keyboard
         {...(!visible ? { inert: true } : {})}

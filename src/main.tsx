@@ -7,6 +7,8 @@ import '@fontsource/great-vibes/400.css';
 import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
+// Dzongkha (Tibetan script) for the National Day caption; the browser only fetches it where that script appears
+import '@fontsource/jomolhari/400.css';
 import './styles/index.css';
 
 // Every visit starts at the hero: the scroll story begins there. Forget the browser's remembered scroll

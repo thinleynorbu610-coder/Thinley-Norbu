@@ -34,11 +34,22 @@ export default function Hero() {
   useGSAP(
     () => {
       if (!introStarted || reduced) return;
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      // waits until the hero is on screen: a seasonal screen (National Day) may open the page above it
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          tl.play();
+          io.disconnect();
+        },
+        { threshold: 0.3 },
+      );
+      if (sectionRef.current) io.observe(sectionRef.current);
       tl.from('.hero-letter-in', { yPercent: 115, duration: 1.2, stagger: (i) => (i % WORD.length) * 0.045 }, 0.15)
         .from('.hero-circle-in', { scale: 0.4, opacity: 0, duration: 1.4, ease: 'expo.out' }, 0.35)
         .from('.hero-photo-in', { yPercent: 22, opacity: 0, duration: 1.4 }, 0.55)
         .from('.hero-hint-in', { opacity: 0, y: 12, duration: 0.8 }, 1.3);
+      return () => io.disconnect();
     },
     { scope: sectionRef, dependencies: [introStarted, reduced] },
   );
