@@ -363,7 +363,7 @@ export default function NationalDay() {
               </p>
             </div>
             <div className="nd-out nd-erase-rest">
-              <p className="nd-in mt-3 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-accent">The celebration opens here at midnight · stay tuned</p>
+              <p className="nd-in mt-3 font-mono text-[0.66rem] uppercase tracking-[0.22em] text-accent">The celebration opens at midnight, Bhutan time · stay tuned</p>
             </div>
           </div>
         </div>
