@@ -251,7 +251,7 @@ export default function NationalDay() {
                   <span aria-hidden="true" className="flex items-end justify-center gap-3 lg:justify-start">
                     <span className="script text-[clamp(2.8rem,4vw,4.2rem)] leading-[0.9] text-accent">Happy</span>
                     <span className="display text-[clamp(3.2rem,4.8vw,5rem)] leading-[0.82] text-[var(--dz-gold)]">
-                      119<span className="ml-0.5 align-top text-[0.36em] leading-none">TH</span>
+                      119<sup className="ml-0.5 text-[0.36em] leading-none">TH</sup>
                     </span>
                   </span>
                   <span aria-hidden="true" className="display mt-2 block text-[clamp(2.2rem,3.4vw,3.4rem)] leading-[0.95] tracking-[0.01em] text-ink">
@@ -268,11 +268,13 @@ export default function NationalDay() {
               <div className="nd-out">
                 <div className="nd-in mt-6 flex items-center justify-center gap-3 lg:justify-start">
                   <span aria-hidden="true" className="royal-rule !m-0 !w-10 shrink-0" />
-                  <p className="display whitespace-nowrap text-[clamp(1.35rem,1.75vw,1.8rem)] tracking-[0.05em] text-accent">Pelden Drukpa Gyalo!</p>
+                  <div className="flex flex-col items-center">
+                    <p className="display whitespace-nowrap text-[clamp(1.35rem,1.75vw,1.8rem)] tracking-[0.05em] text-accent">Pelden Drukpa Gyalo!</p>
+                    <p lang="dz" className="nd-in dz-motto mt-1">
+                      དཔལ་ལྡན་འབྲུག་པ་རྒྱལ་ལོ།
+                    </p>
+                  </div>
                 </div>
-                <p lang="dz" className="nd-in dz-motto mt-1">
-                  དཔལ་ལྡན་འབྲུག་པ་རྒྱལ་ལོ།
-                </p>
               </div>
             </div>
 
@@ -308,10 +310,10 @@ export default function NationalDay() {
         <div className="section-pad relative z-10 flex min-h-svh flex-col items-center justify-center pb-12 pt-10 text-center md:pt-12 lg:h-full lg:min-h-0">
           <div className="nd-wash -mx-6 w-full max-w-4xl px-6 py-4">
             <div className="nd-out nd-erase-rest">
-              <p className="nd-in flex items-center justify-center gap-2.5 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-[var(--dz-gold)]">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[var(--dz-gold)]" />
+              <p className="nd-in flex items-center justify-center gap-2 whitespace-nowrap font-mono text-[0.58rem] uppercase tracking-[0.16em] text-[var(--dz-gold)] sm:gap-2.5 sm:text-[0.7rem] sm:tracking-[0.22em]">
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--dz-gold)]" />
                 Kingdom of Bhutan · 17 December 2026
-                <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[var(--dz-gold)]" />
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--dz-gold)]" />
               </p>
             </div>
 
@@ -328,7 +330,9 @@ export default function NationalDay() {
             <div aria-hidden="true" className="nd-out nd-erase-rest">
               <p className={`nd-seq script mt-4 text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.95] text-accent ${hidden}`}>Get ready, Bhutan…</p>
               <p className={`nd-seq display mt-3 text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[1.05] tracking-[0.02em] text-ink ${hidden}`}>
-                The <span className="text-[var(--dz-gold)]">119th</span> National Day
+                The <span className="text-[var(--dz-gold)]">119<sup className="ml-0.5 text-[0.42em] leading-none">th</sup></span>
+                {/* phones: "National Day" moves to its own line instead of leaving "Day" alone */}
+                <br className="sm:hidden" /> National Day
               </p>
               <p className={`nd-seq display mt-2 text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[1.05] tracking-[0.02em] text-accent md:mt-3 ${hidden}`}>
                 is coming!

@@ -225,12 +225,6 @@
   color: var(--dz-gold);
   text-align: center;
 }
-@media (min-width: 1024px) {
-  .dz-motto {
-    text-align: left;
-    padding-left: 3.25rem;
-  }
-}
 .dz-numeral {
   font-size: clamp(3.2rem, 6vw, 5.2rem);
   line-height: 1.05;
